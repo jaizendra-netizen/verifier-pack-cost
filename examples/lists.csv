@@ -1,0 +1,5 @@
+name,size,duplicates,unknown,bad_syntax
+Example small list,1000,0,0,0
+Example event list,10000,400,300,120
+Example mid list,25000,1200,900,400
+Example large list,1000000,50000,30000,9000

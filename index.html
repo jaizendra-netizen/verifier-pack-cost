@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>verifier-pack-cost | OneGTMLab</title>
+<meta name="description" content="Lua CLI that prices verifying an email list from the published credit packs of two verifiers: billable credits after free rows, cheapest pack combination, expiry notes. Prices read 25 Oct 2026.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">verifier-pack-cost</h1>
+<p dir="auto">A small Lua command-line calculator for the question behind the comparison<br>
+<a href="https://www.onegtmlab.dev/tool-directory/compare/bouncer-vs-neverbounce">Bouncer vs NeverBounce: Email Verification API Compared</a>:<br>
+what does it cost to verify my list from each vendor's published credit packs?</p>
+<p dir="auto">It uses only the pack prices and billing rules that page states, <strong>read 25 Oct 2026 (USD)</strong>. Vendors change prices, so check<br>
+their own pricing before you buy. Lua 5.3 or later, no dependencies.</p>
+<h2 dir="auto">What it does</h2>
+<p dir="auto">The page lists one-off credit packs for both vendors and says which rows each one does not charge for:</p>
+<ul dir="auto">
+<li>Bouncer: credits never expire; duplicates and unknown results are not charged.</li>
+<li>NeverBounce: pay-as-you-go credits expire after 12 months; duplicates and bad-syntax addresses are not charged (the page does<br>
+not say unknown results are free, so the tool counts them as billable); a Growth plan is $49 a month for up to 10,000 emails.</li>
+</ul>
+<p dir="auto">Given a list size and your estimate of duplicates, unknown results and bad-syntax addresses, the tool works out the billable<br>
+credits for each vendor and the cheapest combination of published packs that covers them.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">lua bin/verifier-pack-cost cost --list 25000 --duplicates 1200 --unknown 900 --bad-syntax 400
+lua bin/verifier-pack-cost cost --list 10000 --free          <span class="pl-c"><span class="pl-c">#</span> subtract the free signup credits</span>
+lua bin/verifier-pack-cost lists examples/lists.csv           <span class="pl-c"><span class="pl-c">#</span> several lists side by side</span>
+lua bin/verifier-pack-cost packs                              <span class="pl-c"><span class="pl-c">#</span> print the pack tables</span></pre></div>
+<p dir="auto">Above the largest published pack the figure is pack arithmetic, not a quote, and the tool says so.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">lua tests/run.lua</pre></div>
+<p dir="auto">The tests check every price the page states (for example 10,000 credits: $60 Bouncer, $50 NeverBounce; 1,000,000: $2,000 and<br>
+$2,500) and the billing rules. All list sizes and counts in <code class="notranslate">examples/</code> are made up. Price is one input among several; expiry,<br>
+MCP servers, SDKs and plans are covered on the page. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/verifier-pack-cost">github.com/jaizendra-netizen/verifier-pack-cost</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
